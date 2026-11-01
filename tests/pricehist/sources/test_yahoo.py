@@ -197,6 +197,20 @@ def test_fetch_type_mid_skips_dates_with_nulls(src, with_null_ok):
     assert len(series.prices) == 2
 
 
+def test_fetch_dates_prices_in_exchange_timezone(src, type, requests_mock):
+    response = json.loads(
+        (Path(os.path.splitext(__file__)[0]) / "inrx-with-null.json").read_text()
+    )
+    # requested outside summer time, for bars from summer time
+    response["chart"]["result"][0]["meta"]["gmtoffset"] = 0
+    requests_mock.add(responses.GET, url("INR=X"), json=response, status=200)
+    series = src.fetch(Series("INR=X", "", type, "2017-07-10", "2017-07-12"))
+    assert series.prices == [
+        Price("2017-07-10", Decimal("64.61170196533203")),
+        Price("2017-07-12", Decimal("64.52559661865234")),
+    ]
+
+
 def test_fetch_to_future(src, type, recent_ok):
     series = src.fetch(Series("TSLA", "", type, "2021-01-04", "2100-01-08"))
     assert len(series.prices) > 0
