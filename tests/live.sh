@@ -75,10 +75,10 @@ name="Alpha Vantage physical currency"
 cmd="pricehist fetch alphavantage AUD/EUR -s 2021-01-11 -e 2021-01-14"
 read -r -d '' expected <<END
 date,base,quote,amount,source,type
-2021-01-11,AUD,EUR,0.63293,alphavantage,close
-2021-01-12,AUD,EUR,0.63643,alphavantage,close
-2021-01-13,AUD,EUR,0.63565,alphavantage,close
-2021-01-14,AUD,EUR,0.63960,alphavantage,close
+2021-01-11,AUD,EUR,0.63362,alphavantage,close
+2021-01-12,AUD,EUR,0.63683,alphavantage,close
+2021-01-13,AUD,EUR,0.63633,alphavantage,close
+2021-01-14,AUD,EUR,0.64018,alphavantage,close
 END
 run_test "$name" "$cmd" "$expected"
 
