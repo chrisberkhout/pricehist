@@ -22,6 +22,11 @@ test:
   script:
     - poetry run pytest
 
+test-minimum-python:
+  image: python:3.11
+  script:
+    - poetry run pytest
+
 test-live:
   script:
     - tests/live.sh
