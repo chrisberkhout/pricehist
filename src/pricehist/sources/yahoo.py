@@ -3,6 +3,7 @@ import json
 import logging
 from datetime import datetime, timezone
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -72,7 +73,7 @@ class Yahoo(BaseSource):
 
         data = self._data(series)
         quote = data["chart"]["result"][0]["meta"]["currency"]
-        offset = data["chart"]["result"][0]["meta"]["gmtoffset"]
+        tz = ZoneInfo(data["chart"]["result"][0]["meta"]["exchangeTimezoneName"])
 
         timestamps = data["chart"]["result"][0]["timestamp"]
         adjclose_data = data["chart"]["result"][0]["indicators"]["adjclose"][0]
@@ -81,7 +82,7 @@ class Yahoo(BaseSource):
 
         prices_by_date = {}
         for i in range(len(timestamps)):
-            date = self._ts_to_date(timestamps[i] + offset)
+            date = self._ts_to_date(timestamps[i], tz)
             if date > series.end or date in prices_by_date:
                 continue
 
@@ -93,8 +94,8 @@ class Yahoo(BaseSource):
 
         return dataclasses.replace(series, quote=quote, prices=prices)
 
-    def _ts_to_date(self, ts) -> str:
-        return datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat()
+    def _ts_to_date(self, ts, tz) -> str:
+        return datetime.fromtimestamp(ts, tz=tz).date().isoformat()
 
     def _amount(self, amounts, type, i):
         if (

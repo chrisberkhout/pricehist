@@ -19,6 +19,7 @@ requests = "^2.25.1"
 lxml = "^6.1.0"
 cssselect = "^1.1.0"
 curlify = "^2.2.1"
+tzdata = { version = ">=2026.6", markers = "sys_platform == 'win32'" }
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.2"
